@@ -1,3 +1,10 @@
+<div align="center">
+  <img src="assets/nudge-logo.png" alt="Nudge Logo" width="400">
+
+  <h1>Nudge</h1>
+  <p>A little nudge to get things done.</p>
+</div>
+
 # Nudge 
 
 A task management REST API built with Python and Django. The project focuses on backend engineering concepts: REST API development, authentication, authorization, database operations and API documentation.
@@ -153,6 +160,6 @@ The API will be available at `http://127.0.0.1:8000/`.
 - [ ] Add task categories
 - [ ] Add PostgreSQL support
 - [ ] Add Docker support
-- [ ] Set up a CI/CD pipeline
+- [x] Set up a CI/CD pipeline
 
 
