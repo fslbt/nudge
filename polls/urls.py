@@ -10,5 +10,6 @@ urlpatterns=[
         path("get_todo/<int:todoid>/",views.get_todo,name="get_todo"),
         path("del_todo/<int:todoid>/",views.del_todo,name="del_todo"),
         path("del_todoall/",views.del_todoall,name="del_todoall"),
-        path("update_todo/<int:todoid>/",views.update_todo,name="update_todo")
+        path("update_todo/<int:todoid>/",views.update_todo,name="update_todo"),
+        path("status_filter/",views.status_filter,name="status_filter")
         ]

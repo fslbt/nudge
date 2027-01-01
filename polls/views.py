@@ -184,6 +184,19 @@ def update_todo(request,todoid):
     updateto.save()
     return JsonResponse({"message":"Updation Successful"},status=200)
     
+def status_filter(request):
+    if request.method!="GET":
+        return JsonResponse({"message":"Not Allowed"},status=405)
+
+    user=user_authenticate(request)
+    status=Todo.objects.filter(user=user,completed=True)
+    return JsonResponse(list(status.values()),safe=False)
+     
+
+    
+
+
+
 
 
 
