@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Todo API Documentation</title>
+    <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@5/swagger-ui.css">
+</head>
+<body>
+    <!-- Makes Django set the csrftoken cookie when this page loads -->
+    {% csrf_token %}
+
+    <div id="swagger-ui"></div>
+
+    <script src="https://unpkg.com/swagger-ui-dist@5/swagger-ui-bundle.js"></script>
+    <script>
+        function getCookie(name) {
+            for (const part of document.cookie.split(";")) {
+                const cookie = part.trim();
+                if (cookie.startsWith(name + "=")) {
+                    return decodeURIComponent(cookie.substring(name.length + 1));
+                }
+            }
+            return null;
+        }
+
+        SwaggerUIBundle({
+            url: "/openapi.yaml",
+            dom_id: "#swagger-ui",
+            requestInterceptor: (request) => {
+                const method = (request.method || "GET").toUpperCase();
+
+                if (!["GET", "HEAD", "OPTIONS"].includes(method)) {
+                    const token = getCookie("csrftoken");
+                    if (token) {
+                        request.headers["X-CSRFToken"] = token;
+                    }
+                }
+                return request;
+            }
+        });
+    </script>
+</body>
+</html>
