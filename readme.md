@@ -1,4 +1,4 @@
-# TaskFlow API
+# Nudge 
 
 A task management REST API built with Python and Django. The project focuses on backend engineering concepts: REST API development, authentication, authorization, database operations and API documentation.
 
@@ -49,7 +49,7 @@ flowchart TD
 ## Project Structure
 
 ```text
-taskflow-api/
+nudge-api/
 ├── api_docs/
 │   └── openapi.yaml
 ├── mysite/
@@ -113,8 +113,8 @@ Swagger UI address: `http://127.0.0.1:8000/YOUR_SWAGGER_PATH/`
 1. Clone the repository:
 
    ```bash
-   git clone YOUR_REPOSITORY_URL
-   cd taskflow-api
+   git clone https://github.com/fslbt/nudge
+   cd nudge-api
    ```
 
 2. Create and activate a virtual environment:
