@@ -187,13 +187,17 @@ def update_todo(request,todoid):
 def status_filter(request):
     if request.method!="GET":
         return JsonResponse({"message":"Not Allowed"},status=405)
-
     user=user_authenticate(request)
-    status=Todo.objects.filter(user=user,completed=True)
+    status=Todo.objects.filter(user=user)
+    completed=request.GET.get("completed")
+    if completed is not None:
+        if completed.lower() not in ("true","false"):
+            return JsonResponse({"message":"Invalid Parameter"},status=400)
+    status=status.filter(completed=completed.lower()=="true")
     return JsonResponse(list(status.values()),safe=False)
      
 
-    
+
 
 
 
